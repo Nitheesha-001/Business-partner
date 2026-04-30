@@ -1,0 +1,96 @@
+managed implementation in class zbp_uu_bp_i unique;
+strict ( 2 );
+with draft;
+define behavior for ZUU_BP_I alias BP
+persistent table zuu_bp
+draft table zuu_bp_d
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( numbering : managed, readonly ) BpUuid;
+  association _Cont { create; with draft; }
+
+  draft action Edit;
+  draft action Discard;
+  draft action Resume;
+  draft action Activate optimized;
+  draft determine action Prepare;
+
+  mapping for zuu_bp
+    {
+      BpUuid             = bp_uuid;
+      Firstname          = firstname;
+      Lastname           = lastname;
+      Email              = email;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZUU_CONT_I alias Contract
+persistent table zuu_cont
+draft table zuu_cont_d
+lock dependent by _BP
+authorization dependent by _BP
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) ContUuid;
+  field ( readonly ) BpUuid;
+  association _BP { with draft; }
+  association _Addr { create; with draft; }
+
+  mapping for zuu_cont
+    {
+      ContUuid           = cont_uuid;
+      BpUuid             = bp_uuid;
+      Bpnumber           = bpnumber;
+      Model              = model;
+      Serial             = serial;
+      Country            = country;
+      Enrolledon         = enrolledon;
+      Cancelledon        = cancelledon;
+      Status             = status;
+      SuspendStart       = suspend_start;
+      SuspendEnd         = suspend_end;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZUU_ADDR_I alias Address
+persistent table zuu_addr
+draft table zuu_addr_d
+lock dependent by _BP
+authorization dependent by _BP
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  field ( numbering : managed, readonly ) AddrUuid;
+  field ( readonly ) BpUuid;
+  field ( readonly ) ContUuid;
+  association _BP { with draft; }
+  association _Cont { with draft; }
+
+  mapping for zuu_addr
+    {
+      AddrUuid           = addr_uuid;
+      BpUuid             = bp_uuid;
+      ContUuid           = cont_uuid;
+      Street1            = street1;
+      Street2            = street2;
+      City               = city;
+      State              = state;
+      Country            = country;
+      Zipcode            = zipcode;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

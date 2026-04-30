@@ -1,0 +1,36 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZUU_BP_C alias BP
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Discard;
+  use action Resume;
+  use action Activate;
+  use action Prepare;
+
+  use association _Cont { create; with draft; }
+}
+
+define behavior for ZUU_CONT_C alias Contract
+{
+  use update;
+  use delete;
+
+  use association _BP { with draft; }
+  use association _Addr { create; with draft; }
+}
+
+define behavior for ZUU_ADDR_C alias Address
+{
+  use update;
+  use delete;
+
+  use association _BP { with draft; }
+  use association _Cont { with draft; }
+}

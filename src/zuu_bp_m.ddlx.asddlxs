@@ -1,0 +1,41 @@
+@Metadata.layer: #CORE
+@UI:{headerInfo:{ typeName: 'BP',
+                   typeNamePlural: 'Partners',
+                   title:{ type: #STANDARD, value :'BpUuid' } }}
+annotate entity ZUU_BP_C with
+{
+@UI.facet: [{ id: 'BP',
+              purpose: #STANDARD,
+              type: #IDENTIFICATION_REFERENCE,
+              label: 'Partner',
+              position: 10 },
+              
+              { 
+              id:'Contract',
+              purpose: #STANDARD,
+              type: #LINEITEM_REFERENCE,
+              label:'Contract',
+              targetElement: '_Cont',
+              position:20
+              
+           }   
+              ]
+  @UI.hidden: true
+  BpUuid;
+  @UI.lineItem:       [{ position: 10, label: 'Firstname' }]
+  @UI.identification: [{ position: 10, label: 'Firstname' }]
+  Firstname;
+  @UI.lineItem:       [{ position: 20, label: 'Lastname' }]
+  @UI.identification: [{ position: 20, label: 'Lastname' }]
+  Lastname;
+  @UI.lineItem:       [{ position: 30, label: 'Email' }]
+  @UI.identification: [{ position: 30, label: 'Email' }]
+  Email;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  //    /* Associations */
+  //    _Cont;
+  //
+}

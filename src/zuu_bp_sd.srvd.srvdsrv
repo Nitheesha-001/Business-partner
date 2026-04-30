@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for BP'
+define service ZUU_BP_SD {
+  expose ZUU_BP_C   as Partner;
+  expose ZUU_CONT_C as Contract;
+  expose ZUU_ADDR_C as Address;
+}
