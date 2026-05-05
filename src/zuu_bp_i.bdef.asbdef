@@ -6,7 +6,7 @@ persistent table zuu_bp
 draft table zuu_bp_d
 lock master
 total etag LastChangedAt
-authorization master ( instance )
+authorization master ( global, instance )
 etag master LocalLastChangedAt
 {
   create ( authorization : global );
